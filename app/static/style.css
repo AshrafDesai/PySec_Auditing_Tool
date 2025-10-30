@@ -1,0 +1,31 @@
+﻿/* Simple, modern styles for PySec Auditor Dashboard */
+:root {
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #0b5ed7;
+  --card: #f8fafc;
+  --mono: "Courier New", monospace;
+}
+
+body { font-family: Inter, system-ui, Arial, sans-serif; padding: 28px; background: var(--bg); color:#111;}
+.container { max-width:1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 360px; gap:24px; align-items:start; }
+header { grid-column: 1 / span 2; margin-bottom:8px; }
+h1 { margin:0; font-size:28px; }
+.tagline { margin:4px 0 14px 0; color:var(--muted); }
+
+.scanner { background: var(--card); padding:16px; border-radius:10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.row { display:flex; gap:8px; align-items:center; }
+input#target { flex:1; padding:10px 12px; border:1px solid #ddd; border-radius:6px; }
+button { background: #fff; border:1px solid #ddd; padding:10px 14px; border-radius:6px; cursor:pointer; }
+.status { margin-top:10px; color:var(--muted); font-size:14px; }
+
+.results { background: var(--card); padding:16px; border-radius:10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); min-height:260px; }
+.result-area { max-height:520px; overflow:auto; }
+.result-pre { font-family: var(--mono); background:#f1f5f9; padding:12px; border-radius:8px; white-space:pre-wrap; color:#111; }
+
+.reports { background: var(--card); padding:16px; border-radius:10px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+.reports ul { list-style:none; padding-left:0; max-height:420px; overflow:auto; }
+.reports li { padding:6px 0; }
+.reports a { color:var(--accent); text-decoration:none; }
+
+footer { grid-column: 1 / span 2; margin-top:12px; color:var(--muted); font-size:13px; }

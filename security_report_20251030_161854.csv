@@ -1,0 +1,5 @@
+Section,Finding,Details
+url,https://www.surfatechintegratedsolutions.com/
+basic_headers,Missing X-Frame-Options,
+basic_headers,Missing Content-Security-Policy,
+path_traversal,"{""note"": ""no_query_parameters"", ""probes"": {""../../etc/passwd"": {""status"": 200, ""length"": 1085, ""indicator_found"": false}, "".env"": {""status"": 200, ""length"": 1085, ""indicator_found"": false}, "".git/config"": {""status"": 200, ""length"": 1085, ""indicator_found"": false}}}"

@@ -1,0 +1,103 @@
+﻿<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>PySec Auditor  Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>PySec Auditor</h1>
+      <p class="tagline">Automate. Detect. Defend.  Quick audits from your browser</p>
+    </header>
+
+    <section class="scanner">
+      <label for="target">Target URL (include https://)</label>
+      <div class="row">
+        <input id="target" placeholder="https://example.com" />
+        <button id="scanBtn">Scan</button>
+      </div>
+      <div id="status" class="status">Ready</div>
+    </section>
+
+    <section class="results">
+      <h2>Latest Result</h2>
+      <div id="resultArea" class="result-area">
+        <div id="resultPre" class="result-pre">No scan yet</div>
+      </div>
+      <div id="download" style="margin-top:8px;"></div>
+    </section>
+
+    <aside class="reports">
+      <h3>Saved Reports</h3>
+      <button id="refresh">Refresh</button>
+      <ul id="reportsList"></ul>
+    </aside>
+
+    <footer>
+      <small>Only scan assets you own or have permission to test.</small>
+    </footer>
+  </div>
+
+<script>
+// helper to pretty-print JSON
+function prettyJSON(obj) {
+  return JSON.stringify(obj, null, 2);
+}
+
+// get reports list
+async function loadReports() {
+  const res = await fetch('/api/reports');
+  const data = await res.json();
+  const ul = document.getElementById('reportsList');
+  ul.innerHTML = '';
+  data.reports.forEach(r => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = '/reports/' + r;
+    a.innerText = r;
+    a.target = '_blank';
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+}
+
+// scan button logic
+document.getElementById('scanBtn').addEventListener('click', async () => {
+  const target = document.getElementById('target').value.trim();
+  if (!target) { alert('Enter target URL'); return; }
+  document.getElementById('status').innerText = 'Scanning  this can take a few seconds...';
+  document.getElementById('resultPre').innerText = '';
+  document.getElementById('download').innerHTML = '';
+
+  try {
+    const res = await fetch('/api/scan', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({target})
+    });
+    const data = await res.json();
+    document.getElementById('status').innerText = 'Scan complete';
+    document.getElementById('resultPre').innerText = prettyJSON(data);
+
+    if (data.report_file) {
+      const link = document.createElement('a');
+      link.href = '/reports/' + data.report_file;
+      link.innerText = 'Download saved report: ' + data.report_file;
+      link.target = '_blank';
+      document.getElementById('download').appendChild(link);
+    }
+    // refresh list
+    loadReports();
+  } catch (e) {
+    document.getElementById('status').innerText = 'Error: ' + e;
+    document.getElementById('resultPre').innerText = '';
+  }
+});
+
+// initial load
+loadReports();
+</script>
+</body>
+</html>

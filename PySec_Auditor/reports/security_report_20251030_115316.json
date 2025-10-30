@@ -1,0 +1,165 @@
+{
+  "target": "https://thedigilaunchpad.vercel.app/https://thedigilaunchpad.vercel.app/",
+  "timestamp": "2025-10-30T11:53:01.901343Z",
+  "headers": {
+    "status": 404,
+    "found_headers": [
+      "Cache-Control",
+      "Content-Length",
+      "Content-Type",
+      "Date",
+      "Server",
+      "Strict-Transport-Security",
+      "X-Vercel-Error",
+      "X-Vercel-Id"
+    ],
+    "missing_headers": [
+      {
+        "header": "X-Frame-Options",
+        "reason": "Prevents clickjacking"
+      },
+      {
+        "header": "X-Content-Type-Options",
+        "reason": "Prevents MIME type sniffing"
+      },
+      {
+        "header": "Referrer-Policy",
+        "reason": "Controls referrer info leakage"
+      },
+      {
+        "header": "Content-Security-Policy",
+        "reason": "Prevents XSS and data injection"
+      },
+      {
+        "header": "Permissions-Policy",
+        "reason": "Controls access to browser features"
+      }
+    ]
+  },
+  "tls": {
+    "subject": {
+      "commonName": "*.vercel.app"
+    },
+    "issuer": {
+      "countryName": "US",
+      "organizationName": "Let's Encrypt",
+      "commonName": "R13"
+    },
+    "valid_from": "2025-10-25T22:29:14",
+    "valid_to": "2026-01-23T22:29:13",
+    "expired": false
+  },
+  "traversal": {
+    "note": "no_query_parameters",
+    "probes": {
+      "../../etc/passwd": {
+        "status": 403,
+        "length": 59,
+        "indicator_found": false
+      },
+      ".env": {
+        "status": 404,
+        "length": 79,
+        "indicator_found": false
+      },
+      ".git/config": {
+        "status": 404,
+        "length": 79,
+        "indicator_found": false
+      }
+    }
+  },
+  "sqli": [
+    {
+      "payload": "' OR '1'='1",
+      "status": 404,
+      "vulnerable": false
+    },
+    {
+      "payload": "\" OR \"1\"=\"1",
+      "status": 404,
+      "vulnerable": false
+    },
+    {
+      "payload": "' UNION SELECT null--",
+      "status": 404,
+      "vulnerable": false
+    },
+    {
+      "payload": "';--",
+      "status": 404,
+      "vulnerable": false
+    }
+  ],
+  "xss": {
+    "note": "no_query_parameters"
+  },
+  "dir_bruteforce": {
+    "robots.txt": {
+      "status": 404,
+      "length": 79
+    },
+    "admin/": {
+      "status": 404,
+      "length": 79
+    },
+    "administrator/": {
+      "status": 404,
+      "length": 79
+    },
+    "login": {
+      "status": 404,
+      "length": 79
+    },
+    "wp-login.php": {
+      "status": 403,
+      "length": 59
+    },
+    "backup.zip": {
+      "status": 404,
+      "length": 79
+    },
+    ".env": {
+      "status": 404,
+      "length": 79
+    },
+    ".git/": {
+      "status": 404,
+      "length": 79
+    },
+    "config.php": {
+      "status": 403,
+      "length": 59
+    },
+    "phpinfo.php": {
+      "status": 403,
+      "length": 59
+    }
+  },
+  "cors": {
+    "cors": {
+      "info": "No CORS header found"
+    },
+    "exposed_files": {
+      ".env": {
+        "status": 403,
+        "length": 33853
+      },
+      ".git/config": {
+        "status": 403,
+        "length": 33862
+      },
+      "backup.zip": {
+        "status": 403,
+        "length": 33863
+      },
+      "robots.txt": {
+        "status": 403,
+        "length": 33869
+      }
+    }
+  },
+  "cookies": {
+    "info": "No cookies detected"
+  }
+}
